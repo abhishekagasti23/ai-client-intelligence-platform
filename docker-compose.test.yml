@@ -1,0 +1,40 @@
+# Test Stack — Isolated database for tests
+# =========================================
+# Used by CI and local test runs.
+
+version: "3.9"
+
+services:
+  postgres_test:
+    image: postgres:16-alpine
+    container_name: ai_platform_postgres_test
+    environment:
+      POSTGRES_DB: ai_platform_test
+      POSTGRES_USER: ai_platform
+      POSTGRES_PASSWORD: test_password
+    ports:
+      - "5433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    networks:
+      - ai_platform_test_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ai_platform -d ai_platform_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis_test:
+    image: redis:7-alpine
+    container_name: ai_platform_redis_test
+    ports:
+      - "6380:6379"
+    tmpfs:
+      - /data
+    networks:
+      - ai_platform_test_network
+
+networks:
+  ai_platform_test_network:
+    driver: bridge
+    name: ai_platform_test_network

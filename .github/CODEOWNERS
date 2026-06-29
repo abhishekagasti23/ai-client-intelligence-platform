@@ -1,0 +1,28 @@
+# CODEOWNERS
+# ==========
+# Every directory must have a declared owner.
+# As a solo-developer platform, the single developer owns all paths.
+# Update when contributors are added.
+
+# Global owner
+* @developer
+
+# Shared libraries — require extra scrutiny, any change here is platform-wide
+shared/                      @developer
+shared/database/             @developer
+shared/security/             @developer
+shared/ai/                   @developer
+
+# Backend core
+backend/app/core/            @developer
+backend/app/api/             @developer
+
+# Infrastructure
+infrastructure/              @developer
+docker-compose*.yml          @developer
+migrations/                  @developer
+
+# Documentation and governance
+docs/governance/             @developer
+GOVERNANCE.md                @developer
+README.md                    @developer

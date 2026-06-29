@@ -1,0 +1,122 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Testing
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+coverage.xml
+*.cover
+*.py,cover
+htmlcov/
+.pytest_cache/
+.hypothesis/
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+
+# Linting
+.ruff_cache/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+frontend/admin-dashboard/dist/
+frontend/admin-dashboard/.cache/
+
+# Docker
+.docker/
+
+# AI Models — NEVER commit model files
+models/*.bin
+models/*.gguf
+models/*.ggml
+models/*.pt
+models/*.pth
+models/*.safetensors
+models/*.ckpt
+
+# ML model artifacts
+backend/app/modules/lead_scoring/ml/models/*.pkl
+backend/app/modules/lead_scoring/ml/models/*.joblib
+backend/app/modules/lead_scoring/ml/models/*.json
+!backend/app/modules/lead_scoring/ml/models/.gitkeep
+
+# Local PDF output
+data/pdfs/
+
+# Environment files (actual, not example)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Database
+*.sqlite3
+*.db
+
+# Logs
+*.log
+logs/
+
+# Alembic
+# (keep versions tracked)
+
+# Secrets
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Coverage reports
+coverage.xml
+htmlcov/
+
+# Build artifacts
+*.whl
+*.tar.gz

@@ -1,0 +1,74 @@
+repos:
+  # ── Python Code Quality ──────────────────────────────────────────────────────
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.4.7
+    hooks:
+      - id: ruff
+        args: [--fix, --exit-non-zero-on-fix]
+        files: ^(shared|backend|migrations)/.*\.py$
+      - id: ruff-format
+        files: ^(shared|backend|migrations)/.*\.py$
+
+  - repo: https://github.com/psf/black
+    rev: 24.4.2
+    hooks:
+      - id: black
+        language_version: python3.12
+        files: ^(shared|backend|migrations)/.*\.py$
+
+  # ── General file hygiene ─────────────────────────────────────────────────────
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^(docs|\.github)/
+      - id: end-of-file-fixer
+        exclude: ^(docs|\.github)/
+      - id: check-yaml
+        args: [--unsafe]
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=500]
+      - id: debug-statements
+        files: ^(shared|backend)/.*\.py$
+      - id: detect-private-key
+      - id: no-commit-to-branch
+        args: [--branch, main]
+
+  # ── Type Checking (fast, not full mypy run) ───────────────────────────────────
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.10.0
+    hooks:
+      - id: mypy
+        files: ^shared/.*\.py$
+        additional_dependencies:
+          - pydantic>=2.7
+          - pydantic-settings>=2.3
+          - sqlalchemy>=2.0.30
+          - types-passlib
+        args: [--config-file, pyproject.toml, --ignore-missing-imports]
+
+  # ── Security ──────────────────────────────────────────────────────────────────
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.7.9
+    hooks:
+      - id: bandit
+        args: [-c, pyproject.toml, --skip, B101]
+        files: ^(shared|backend)/.*\.py$
+        exclude: ^.*/tests/.*\.py$
+
+  # ── Commit message format ─────────────────────────────────────────────────────
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: v3.27.0
+    hooks:
+      - id: commitizen
+        stages: [commit-msg]
+
+default_language_version:
+  python: python3.12
+
+ci:
+  autofix_prs: true
+  autoupdate_schedule: weekly
