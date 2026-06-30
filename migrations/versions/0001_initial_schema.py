@@ -264,7 +264,6 @@ def upgrade() -> None:
         "refresh_tokens",
         ["expires_at"],
         schema="platform",
-        comment="For efficient cleanup of expired tokens",
     )
 
     # ── Seed default tenant ────────────────────────────────────────────────────

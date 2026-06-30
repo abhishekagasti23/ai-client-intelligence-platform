@@ -72,12 +72,13 @@ class PlatformSettings(BaseSettings):
 
     # ── Database ─────────────────────────────────────────────────────────────
     database_url: str = Field(
-        default="postgresql+asyncpg://ai_platform:dev_password@localhost:5432/ai_platform",
+        default="postgresql+asyncpg://ai_platform:dev_password_change_in_prod@localhost:5432/ai_platform",
         description="Async PostgreSQL connection URL",
     )
+
     database_sync_url: str = Field(
-        default="postgresql://ai_platform:dev_password@localhost:5432/ai_platform",
-        description="Sync PostgreSQL connection URL for Alembic",
+        default="postgresql+asyncpg://ai_platform:dev_password_change_in_prod@localhost:5432/ai_platform",
+        description="Database connection URL for Alembic",
     )
     database_pool_size: int = Field(default=10, ge=1, le=50)
     database_max_overflow: int = Field(default=20, ge=0, le=100)

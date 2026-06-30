@@ -195,9 +195,12 @@ def _register_exception_handlers(app: FastAPI) -> None:
 def _register_routers(app: FastAPI) -> None:
     """Register all API routers."""
     from backend.app.api.v1 import health
+    from backend.app.modules.discovery.router import router as discovery_router
 
     # Health endpoints — no auth, no versioning
     app.include_router(health.router, tags=["Health"])
+    # Discovery Module (Milestone 3)
+    app.include_router(discovery_router)
 
     # V1 API router (added in M2 when feature modules are bootstrapped)
     # from backend.app.api.v1.router import api_v1_router

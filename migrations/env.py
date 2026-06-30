@@ -57,10 +57,10 @@ target_metadata = metadata
 
 
 def get_database_url() -> str:
-    """Load the sync database URL from settings."""
+    """Load the async database URL from settings."""
     from shared.config.base import PlatformSettings
     settings = PlatformSettings()
-    return settings.database_sync_url
+    return settings.database_url
 
 
 def run_migrations_offline() -> None:
